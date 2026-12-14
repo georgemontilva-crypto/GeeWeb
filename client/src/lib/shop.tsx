@@ -43,3 +43,14 @@ export function imageFor(images: { url: string; color: string }[], color?: strin
     images[0]
   )?.url;
 }
+
+/**
+ * Versión del logo de la marca. Súbela cada vez que cambien los archivos de
+ * /brand/ para que ningún navegador siga mostrando el logo anterior.
+ */
+const BRAND_VERSION = "2";
+
+/** Dirección del logo, con la versión al final si es uno de los de /brand/. */
+export function logoSrc(url: string) {
+  return url.startsWith("/brand/") ? `${url.split("?")[0]}?v=${BRAND_VERSION}` : url;
+}

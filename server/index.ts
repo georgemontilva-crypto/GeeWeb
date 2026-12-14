@@ -188,7 +188,16 @@ async function main() {
       "/assets",
       express.static(path.join(dist, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }),
     );
-    app.use(express.static(dist, { index: false, maxAge: "1d" }));
+    app.use(
+      express.static(dist, {
+        index: false,
+        maxAge: "1d",
+        // El logo se revisa en cada visita, para que un cambio de logo se vea enseguida.
+        setHeaders: (res, filePath) => {
+          if (filePath.includes(`${path.sep}brand${path.sep}`)) res.setHeader("Cache-Control", "no-cache");
+        },
+      }),
+    );
     app.use(async (req, res, next) => {
       if (req.method !== "GET") return next();
       try {

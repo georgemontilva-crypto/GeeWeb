@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Search, Sun, X } from "lucide-react";
-import { imageFor, useMoney, useShop } from "@/lib/shop";
+import { imageFor, logoSrc, useMoney, useShop } from "@/lib/shop";
 import { cart, useCart } from "@/lib/cart";
 import { toggleTheme, useTheme } from "@/lib/theme";
 import { trpc } from "@/lib/trpc";
@@ -21,7 +21,7 @@ export function Brand({ className, size = "md" }: { className?: string; size?: "
     <Link href="/" aria-label={`${storeName}, ir al inicio`} className={cx("inline-flex items-center", className)}>
       {src ? (
         <img
-          src={src}
+          src={logoSrc(src)}
           alt={storeName}
           className={cx(
             "w-auto object-contain",

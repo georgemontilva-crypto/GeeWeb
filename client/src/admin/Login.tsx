@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, Field, Input } from "@/components/ui";
 import { trpc } from "@/lib/trpc";
-import { useShop } from "@/lib/shop";
+import { logoSrc, useShop } from "@/lib/shop";
 import { errorMessage } from "./common";
 
 export default function Login() {
@@ -36,7 +36,7 @@ export default function Login() {
       <main className="w-full max-w-[400px]">
         <div className="mb-6 flex min-h-8 items-center justify-center">
           {shop?.settings.logoUrl ? (
-            <img src={shop.settings.logoUrl} alt={storeName} className="h-8 w-auto max-w-[200px] object-contain" />
+            <img src={logoSrc(shop.settings.logoUrl)} alt={storeName} className="h-8 w-auto max-w-[200px] object-contain" />
           ) : (
             <span className="text-[21px] font-semibold tracking-[-0.03em]">{storeName}</span>
           )}
